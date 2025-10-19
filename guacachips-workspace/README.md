@@ -18,11 +18,17 @@ guacachips-workspace/
 
 ## Setup
 
-1. Add your voice reference files to `references/`:
+1. Install workspace dependencies:
+```bash
+cd guacachips-workspace
+pip install -r requirements.txt
+```
+
+2. Add your voice reference files to `references/`:
    - Audio file: `myvoice.mp3` (or .wav)
    - Text transcript: `myvoice.txt` (what's said in the audio)
 
-2. The `references/` folder is gitignored to keep your voice data private.
+3. The `references/` folder is gitignored to keep your voice data private.
 
 ## Usage
 
@@ -39,7 +45,37 @@ This creates `myvoice.pt` in the same folder as the audio file.
 
 ### 2. Generate Audio
 
-Generate speech in the cloned voice:
+**Two modes available:**
+
+#### Server Mode (Recommended - Fast ⚡)
+
+Load models once, generate multiple times quickly (~5-8s per generation):
+
+```bash
+cd guacachips-workspace/scripts
+
+# Start server (takes 30-45s to load models)
+./start_server.sh
+
+# Generate audio (fast! ~5-8s)
+python generate_client.py \
+    --text "Your text here" \
+    --ref_codes ../references/myvoice.pt \
+    --ref_text ../references/myvoice.txt \
+    --output ../output/generated.wav
+
+# Stop server when done
+./stop_server.sh
+```
+
+**Benefits:**
+- ✅ Fast generation after startup (~5-8s instead of 30-45s)
+- ✅ Generate multiple audios without reloading models
+- ✅ Uses ~5GB RAM while running
+
+#### Standalone Mode (Simple)
+
+No server needed, but slower (~30-45s per generation):
 
 ```bash
 cd guacachips-workspace/scripts
@@ -49,6 +85,11 @@ python generate_audio.py \
     --ref_text ../references/myvoice.txt \
     --output ../output/generated.wav
 ```
+
+**Use when:**
+- One-off generation
+- Don't want server running
+- Limited RAM available
 
 ## Adding New Voices
 
