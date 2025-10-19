@@ -6,6 +6,12 @@ import torch
 import re
 import perth
 from neucodec import NeuCodec, DistillNeuCodec
+
+# Mac-specific fix for espeak library
+from phonemizer.backend.espeak.wrapper import EspeakWrapper
+_ESPEAK_LIBRARY = '/opt/homebrew/Cellar/espeak/1.48.04_1/lib/libespeak.1.1.48.dylib'
+EspeakWrapper.set_library(_ESPEAK_LIBRARY)
+
 from phonemizer.backend import EspeakBackend
 from transformers import AutoTokenizer, AutoModelForCausalLM, TextIteratorStreamer
 from threading import Thread
