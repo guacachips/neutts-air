@@ -1,0 +1,11 @@
+# Ignore all reference files (audio, text, encoded)
+references/*
+
+# But keep the directory structure
+!references/.gitkeep
+
+# Ignore generated output files
+output/*
+
+# But keep the directory structure
+!output/.gitkeep
